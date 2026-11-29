@@ -40,7 +40,7 @@ A lista de mesas é enviada a cada 2 s, só para quem está fora de uma mesa e s
 **HTTP estático:**
 - Lista branca de pastas (`/`, `css`, `js/shared`, `js/client`, `assets`) e de extensões (pelo tipo MIME).
 - Bloqueia `..`, arquivos ocultos e o próprio `server.js`.
-- HTML, `sw.js` e o manifesto vão com `no-cache`. O resto com `max-age=3600`.
+- Todos os arquivos vão com `Cache-Control: no-cache` e `Last-Modified`. O navegador sempre pergunta se o arquivo mudou e recebe `304` quando não mudou. Antes, JS e CSS tinham `max-age=3600`, e o navegador podia ficar até 1 hora com a versão antiga depois de uma atualização.
 - `X-Content-Type-Options: nosniff`.
 
 **WebSocket implementado à mão (RFC 6455)**, sem dependências:

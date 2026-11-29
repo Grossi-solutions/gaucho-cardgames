@@ -24,7 +24,7 @@ Arquivos: `manifest.webmanifest`, `sw.js`, `iniciar.bat`, `package.json`, `READM
 - **Manifesto:** nome, `display: standalone`, cores do tema, ícones PNG 192 e 512 (`any maskable`) e SVG.
 - **Service worker** (`sw.js`, cache `galpao-v1`):
   - Na instalação, pré-carrega todos os arquivos do jogo.
-  - Estratégia **rede primeiro, cache como reserva**: atualizações aparecem logo, e sem rede o jogo abre do cache.
+  - Estratégia **rede primeiro, cache como reserva**: atualizações aparecem logo, e sem rede o jogo abre do cache. O `fetch` usa `{cache: 'no-cache'}` para não pegar uma cópia velha do cache HTTP.
   - Ignora `/api/` e tudo o que não é GET. O WebSocket não passa pelo service worker.
   - O registro só acontece em `http(s)`, porque o service worker não existe em `file://`.
 - **Ao adicionar arquivos novos ao jogo**, inclua-os em `FILES` no `sw.js` e troque a versão do cache (`galpao-v2`…).

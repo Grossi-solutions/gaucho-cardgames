@@ -45,10 +45,13 @@ const server = http.createServer((req, res) => {
   const file = path.join(ROOT, rel);
   fs.stat(file, (err, st) => {
     if (err || !st.isFile()) { res.writeHead(404); return res.end('Não encontrado'); }
-    const noCache = ext === '.html' || rel === 'sw.js' || ext === '.webmanifest';
+    // Sempre revalida (no-cache + Last-Modified): atualizações aparecem na hora, sem baixar de novo o que não mudou.
+    const mtime = new Date(Math.floor(st.mtimeMs / 1000) * 1000);
+    const since = Date.parse(req.headers['if-modified-since'] || '');
+    if (!isNaN(since) && since >= mtime.getTime()) { res.writeHead(304, { 'Cache-Control': 'no-cache' }); return res.end(); }
     res.writeHead(200, {
       'Content-Type': MIME[ext], 'Content-Length': st.size,
-      'Cache-Control': noCache ? 'no-cache' : 'public, max-age=3600',
+      'Cache-Control': 'no-cache', 'Last-Modified': mtime.toUTCString(),
       'X-Content-Type-Options': 'nosniff'
     });
     if (req.method === 'HEAD') return res.end();

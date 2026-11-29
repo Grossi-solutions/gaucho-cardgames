@@ -153,7 +153,7 @@ body:not(.no-server) .offline-only { display: none !important; }
   border: 2px dashed #ffffff12;
 }
 .seats, .center, .bubbles { position: absolute; inset: 0; pointer-events: none; }
-.center { z-index: 2; } .seats { z-index: 3; } .bubbles { z-index: 4; } .ticker { z-index: 5; }
+.seats { z-index: 2; } .center { z-index: 3; } .bubbles { z-index: 4; } .ticker { z-index: 5; }
 .table-wrap { cursor: zoom-in; }
 .seat {
   position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center;
@@ -227,10 +227,10 @@ body:not(.no-server) .offline-only { display: none !important; }
 .a-naoquero { background: linear-gradient(#777, #4a4a4a) !important; }
 .a-mazo { background: linear-gradient(#3a2a1c, #1e140b) !important; }
 .a-bid { min-width: 46px; font-size: 17px !important; }
-.hand { display: flex; justify-content: center; align-items: flex-end; min-height: calc(var(--hc) * 1.5 + 8px); padding-top: 8px; }
-.hand .card { --w: var(--hc); margin: 0 3px; transition: transform .15s; cursor: pointer; }
-.hand.tight .card { margin: 0 calc(var(--hc) * -.22); }
-.hand .card.sel { transform: translateY(-14px); box-shadow: 0 0 0 3px var(--gold), 0 8px 16px #000a; }
+.hand { display: flex; justify-content: center; align-items: flex-end; min-height: calc(var(--hc) * 1.5 + 18px); padding-top: 18px; }
+.hand .card { --w: var(--hc); margin: 0 0 0 calc(var(--hc) * (var(--hv, .74) - 1)); transition: transform .15s; cursor: pointer; box-shadow: -3px 2px 8px #000b; }
+.hand .card:first-child { margin-left: 0; }
+.hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px var(--gold), 0 8px 16px #000a; z-index: 3; }
 .hand .card.dim { filter: brightness(.6); cursor: default; }
 .hand.myturn .card:not(.dim):hover { transform: translateY(-6px); }
 .hand .empty { color: var(--muted); font-size: 13px; align-self: center; }
@@ -263,6 +263,30 @@ body:not(.no-server) .offline-only { display: none !important; }
   body.in-table .chat { transform: none; }
   body.in-table .screen.active { margin-right: 360px; }
   body.in-table #chatClose, body.in-table .chat-toggle, body.in-table .chat-toggle-room { display: none; }
+}
+
+/* ---------- força das cartas ---------- */
+.powerbox {
+  position: absolute; top: 6px; right: 6px; z-index: 6; background: #120a04e6; border: 1px solid #e3b04b66;
+  border-radius: 10px; padding: 4px 7px 5px; font-size: 12px; max-height: calc(100% - 12px); overflow-y: auto;
+  cursor: default; box-shadow: 0 4px 14px #000a;
+}
+.powerbox:empty { display: none; }
+.powerbox h4 { margin: 0; font-size: 11.5px; color: var(--gold); cursor: pointer; white-space: nowrap; font-family: inherit; }
+.powerbox ol { list-style: none; margin: 3px 0 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+.powerbox.closed ol { display: none; }
+.powerbox li { display: flex; align-items: center; gap: 3px; white-space: nowrap; line-height: 16px; }
+.powerbox li .o { color: #8f7f68; width: 15px; text-align: right; font-size: 10px; margin-right: 2px; }
+.powerbox li .r { font-weight: 800; font-family: Georgia, serif; min-width: 17px; text-align: center; font-size: 14px; }
+.powerbox li.hot .r { color: var(--gold); }
+.powerbox li .any { color: #b9a88e; font-size: 10px; }
+.powerbox li small { color: #e6d8bd; font-size: 11px; margin-left: 2px; }
+.powerbox .suit-ico { flex: none; }
+@media (max-width: 700px), (max-height: 500px) {
+  .powerbox { font-size: 11px; padding: 3px 5px 4px; }
+  .powerbox ol { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); column-gap: 8px; }
+  .powerbox li small, .powerbox li .any { display: none; }
+  .powerbox li .o { width: 12px; }
 }
 
 /* ---------- mesa ampliada ---------- */
@@ -304,7 +328,7 @@ body:not(.no-server) .offline-only { display: none !important; }
   #game .table-wrap { grid-column: 1; grid-row: 2; }
   #game .me-area { grid-column: 2; grid-row: 2; justify-content: flex-end; background: linear-gradient(90deg, #1a0f0600, #1a0f06 25%); padding-left: 4px; overflow: hidden; }
   .actions .btn { min-height: 36px; padding: 4px 10px; font-size: 13px; }
-  .hand { padding-top: 16px; }
+  .hand { padding-top: 18px; }
   .ticker { right: 4px; }
   .felt { inset: 6px 4px; }
 }

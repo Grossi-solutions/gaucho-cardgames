@@ -5,7 +5,7 @@ module.exports = async ({ open, sleep }) => {
     var q=document.querySelector('#actions [data-a=quero]'); if(q){q.click();return;}
     var b=document.querySelector('#actions .a-bid.primary'); if(b){b.click();return;}
     var c=document.querySelector('#hand.myturn .card:not(.dim)'); if(c){c.click(); c=document.querySelector('#hand .card.sel'); if(c) c.click();}})()`);
-  const vars = (p) => p.ev(`(function(){var g=getComputedStyle(document.getElementById('game'));return ['--tc','--pc','--bc','--hc'].map(function(k){return k+'='+g.getPropertyValue(k).trim()}).join(' ')})()`);
+  const vars = (p) => p.ev(`(function(){var g=getComputedStyle(document.getElementById('game'));return ['--tc','--pc','--bc','--hc','--hv'].map(function(k){return k+'='+g.getPropertyValue(k).trim()}).join(' ')})()`);
   async function game(w, h, mobile, kind, players, name, steps) {
     const p = await open(w, h, mobile);
     await p.go(BASE + '/');
@@ -23,6 +23,8 @@ module.exports = async ({ open, sleep }) => {
   await a.ev(`document.getElementById('zoomBtn').click()`); await sleep(400);
   await a.shot('tam-truco4-ampliada');
   await game(1366, 768, false, 'truco', 6, 'tam-truco6-notebook', 9);
+  const d = await game(800, 360, true, 'truco', 4, 'tam-truco4-deitado', 5);
+  const m = await game(390, 800, true, 'fodinha', 3, 'tam-fod3-maos', 34);
   const f = await game(360, 740, true, 'fodinha', 10, 'tam-fod10-celular', 0);
   await f.ev(`document.getElementById('tableWrap').click()`); await sleep(400);
   await f.shot('tam-fod10-ampliada');

@@ -1,5 +1,5 @@
 /* Service worker: guarda os arquivos do jogo para abrir sem internet. */
-var CACHE = 'galpao-v3';
+var CACHE = 'galpao-v4';
 var FILES = [
   './', './index.html', './css/app.css', './manifest.webmanifest',
   './js/shared/deck.js', './js/shared/truco.js', './js/shared/fodinha.js', './js/shared/bots.js', './js/shared/table.js',
@@ -21,7 +21,7 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || req.url.indexOf('/api/') >= 0) return;
-  e.respondWith(fetch(req).then(function (res) {
+  e.respondWith(fetch(req, { cache: 'no-cache' }).then(function (res) {
     if (res && res.ok && res.type === 'basic') {
       var copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put(req, copy); });

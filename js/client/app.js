@@ -55,6 +55,12 @@
     $('chatBtn').addEventListener('click', toggleChat);
     $('zoomBtn').addEventListener('click', openZoom);
     $('tableWrap').addEventListener('click', openZoom);
+    $('powerBox').addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (!e.target.closest || !e.target.closest('h4')) return;
+      store('gc_pw', store('gc_pw') === '0' ? '1' : '0');
+      if (S.view) renderPower(S.view);
+    });
     $('chatClose').addEventListener('click', toggleChat);
     $('chatForm').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -352,18 +358,21 @@
     var pc = Math.max(42, Math.min(140, tc * 0.8));  // carta da testa / cartas reveladas
     var bc = Math.max(22, Math.min(54, tc * 0.34));  // versos das mãos adversárias
     S.tcPx = tc; S.pcPx = pc;
+    // Mão: cartas grandes e sobrepostas em leque (fica à vista a fração hv de cada uma, com o índice do canto)
     var hn = Math.max(3, v.hand.length);
+    var hv = hn <= 3 ? 0.74 : hn <= 5 ? 0.6 : 0.5;
     var landscapeLow = window.innerHeight <= 500 && window.innerWidth > window.innerHeight;
-    var handW = landscapeLow ? $('hand').clientWidth || window.innerWidth * 0.4 : window.innerWidth - 24;
+    var handW = Math.max(200, ($('hand').clientWidth || window.innerWidth) - 12);
+    var span = 1 + (hn - 1) * hv;
     var hc = landscapeLow ?
-      Math.max(48, Math.min(110 * sc, handW / (hn + 0.4), window.innerHeight * 0.28)) :
-      Math.max(56, Math.min(130 * sc, handW / (hn + 0.6), window.innerHeight * 0.17 * sc));
+      Math.max(56, Math.min(150 * sc, handW / span, window.innerHeight * 0.36 * sc)) :
+      Math.max(64, Math.min(190 * sc, handW / span, window.innerHeight * 0.2 * sc));
     var g = $('game');
     g.style.setProperty('--tc', tc.toFixed(0) + 'px');
     g.style.setProperty('--pc', pc.toFixed(0) + 'px');
     g.style.setProperty('--bc', bc.toFixed(0) + 'px');
     g.style.setProperty('--hc', hc.toFixed(0) + 'px');
-    $('hand').classList.toggle('tight', hn * (hc + 6) > handW);
+    g.style.setProperty('--hv', String(hv));
     $('seats').classList.toggle('many', n > 6);
   }
 
@@ -373,6 +382,7 @@
     if (!v || !r) return;
     sizeVars(v);
     if (v.game === 'truco') renderTruco(v, r); else renderFodinha(v, r);
+    renderPower(v);
     renderHand(v);
     renderActions(v);
     checkOver(v, r);
@@ -410,7 +420,7 @@
     var el = $('seats').children[i];
     var hw = el ? el.offsetWidth / 2 : 46, hh = el ? el.offsetHeight / 2 : 40;
     var ext = Math.abs(dx) * hw + Math.abs(dy) * hh + Math.abs(dx) * cw / 2 + Math.abs(dy) * cw * 0.75 + 6;
-    var dist = Math.max(L * 0.3, Math.min(L * 0.45, ext)); // fica perto do dono, sem amontoar no centro
+    var dist = Math.max(L * 0.3, Math.min(L * (n <= 4 ? 0.5 : 0.45), ext)); // perto do dono, sem amontoar no centro
     return { x: (sx + dx * dist) / W * 100, y: (sy + dy * dist) / H * 100 };
   }
 
@@ -436,6 +446,38 @@
       html += Cards.html(h[0], 'peek-card', ' style="left:' + sp.x.toFixed(1) + '%;top:' + sp.y.toFixed(1) + '%"');
     });
     return html;
+  }
+
+  // ======================= FORÇA DAS CARTAS (canto superior direito) =======================
+  var SUIT_ORDER = ['espadas', 'bastos', 'oros', 'copas'];
+  function powerRows(v) {
+    var rows = [];
+    if (v.game === 'truco') {
+      rows.push({ r: 1, s: ['espadas'], t: 'Espadão', hot: 1 }, { r: 1, s: ['bastos'], t: 'Basto', hot: 1 },
+        { r: 7, s: ['espadas'], t: 'Sete de espadas', hot: 1 }, { r: 7, s: ['oros'], t: 'Sete de ouros', hot: 1 },
+        { r: 3, s: SUIT_ORDER, t: 'Treses' }, { r: 2, s: SUIT_ORDER, t: 'Dois' }, { r: 1, s: ['copas', 'oros'], t: 'Ases falsos' },
+        { r: 12, s: SUIT_ORDER, t: 'Reis' }, { r: 11, s: SUIT_ORDER, t: 'Cavalos' }, { r: 10, s: SUIT_ORDER, t: 'Sotas' },
+        { r: 7, s: ['copas', 'bastos'], t: 'Setes falsos' }, { r: 6, s: SUIT_ORDER, t: '' }, { r: 5, s: SUIT_ORDER, t: '' }, { r: 4, s: SUIT_ORDER, t: '' });
+    } else {
+      var m = v.manilha, MN = GC.Fodinha.MANILHA_NAME;
+      ['bastos', 'copas', 'espadas', 'oros'].forEach(function (su) { rows.push({ r: m, s: [su], t: MN[su], hot: 1 }); });
+      GC.Fodinha.ORDER.slice().reverse().forEach(function (r) { if (r !== m) rows.push({ r: r, s: SUIT_ORDER, t: '' }); });
+    }
+    return rows;
+  }
+  function renderPower(v) {
+    var box = $('powerBox'), closed = store('gc_pw') === '0';
+    var key = v.game + ':' + (v.manilha || '') + ':' + closed;
+    if (box.getAttribute('data-k') === key) return;
+    box.setAttribute('data-k', key);
+    box.className = 'powerbox' + (closed ? ' closed' : '');
+    var rows = powerRows(v);
+    box.innerHTML = '<h4 title="Mostrar/ocultar">Força das cartas ' + (closed ? '▸' : '▾') + '</h4><ol>' + rows.map(function (x, i) {
+      var many = x.s.length === 4;
+      return '<li class="' + (x.hot ? 'hot' : '') + '"><span class="o">' + (i + 1) + '</span><span class="r">' + x.r + '</span>' +
+        (many ? '<span class="any">qualquer</span>' : x.s.map(function (su) { return Cards.suitIcon(su, 14); }).join('')) +
+        (x.t ? '<small>' + esc(x.t) + '</small>' : '') + '</li>';
+    }).join('') + '</ol>';
   }
 
   // ======================= MESA AMPLIADA =======================
