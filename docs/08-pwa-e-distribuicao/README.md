@@ -22,12 +22,12 @@ Arquivos: `manifest.webmanifest`, `sw.js`, `iniciar.bat`, `package.json`, `READM
 
 ## PWA
 - **Manifesto:** nome, `display: standalone`, cores do tema, ícones PNG 192 e 512 (`any maskable`) e SVG.
-- **Service worker** (`sw.js`, cache `galpao-v1`):
+- **Service worker** (`sw.js`, cache atual `galpao-v4`):
   - Na instalação, pré-carrega todos os arquivos do jogo.
   - Estratégia **rede primeiro, cache como reserva**: atualizações aparecem logo, e sem rede o jogo abre do cache. O `fetch` usa `{cache: 'no-cache'}` para não pegar uma cópia velha do cache HTTP.
   - Ignora `/api/` e tudo o que não é GET. O WebSocket não passa pelo service worker.
   - O registro só acontece em `http(s)`, porque o service worker não existe em `file://`.
-- **Ao adicionar arquivos novos ao jogo**, inclua-os em `FILES` no `sw.js` e troque a versão do cache (`galpao-v2`…).
+- **Ao adicionar arquivos novos ao jogo**, inclua-os em `FILES` no `sw.js` e troque a versão do cache (`galpao-v5`…).
 
 ## Rede local (Wi-Fi)
 O servidor escuta em `0.0.0.0` e lista os IPv4 de todas as interfaces. Em casa, normalmente vale o `192.168.x.x`. Endereços de VPN (por exemplo `26.x` do Radmin ou `10.x`) também aparecem e servem para jogar por VPN. Na primeira execução, o Firewall do Windows pode pedir permissão para o Node aceitar conexões. Sem essa permissão, os celulares não conectam.
