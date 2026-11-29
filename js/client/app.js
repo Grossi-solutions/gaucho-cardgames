@@ -55,12 +55,7 @@
     $('chatBtn').addEventListener('click', toggleChat);
     $('zoomBtn').addEventListener('click', openZoom);
     $('tableWrap').addEventListener('click', openZoom);
-    $('powerBox').addEventListener('click', function (e) {
-      e.stopPropagation();
-      if (!e.target.closest || !e.target.closest('h4')) return;
-      store('gc_pw', store('gc_pw') === '0' ? '1' : '0');
-      if (S.view) renderPower(S.view);
-    });
+
     $('chatClose').addEventListener('click', toggleChat);
     $('chatForm').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -354,9 +349,9 @@
     var wrap = $('tableWrap'), W = wrap.clientWidth || window.innerWidth, H = wrap.clientHeight || window.innerHeight * 0.5;
     var n = v.n, f = n <= 2 ? 1.15 : n <= 4 ? 1 : n <= 6 ? 0.85 : 0.7, sc = S.cardScale;
     // carta na mesa: ~30% do menor lado da mesa, ajustável pelo jogador (menu)
-    var tc = Math.max(48, Math.min(200, Math.min(W, H) * 0.30 * f * sc));
+    var tc = Math.max(48, Math.min(200, Math.min(W, H) * 0.30 * f * sc, H * 0.27 * sc));
     var pc = Math.max(42, Math.min(140, tc * 0.8));  // carta da testa / cartas reveladas
-    var bc = Math.max(22, Math.min(54, tc * 0.34));  // versos das mãos adversárias
+    var bc = Math.max(28, Math.min(84, tc * 0.5));   // versos das mãos adversárias (bem visíveis)
     S.tcPx = tc; S.pcPx = pc;
     // Mão: cartas grandes e sobrepostas em leque (fica à vista a fração hv de cada uma, com o índice do canto)
     var hn = Math.max(3, v.hand.length);
@@ -466,18 +461,15 @@
     return rows;
   }
   function renderPower(v) {
-    var box = $('powerBox'), closed = store('gc_pw') === '0';
-    var key = v.game + ':' + (v.manilha || '') + ':' + closed;
+    var box = $('powerBox'), key = v.game + ':' + (v.manilha || '');
     if (box.getAttribute('data-k') === key) return;
     box.setAttribute('data-k', key);
-    box.className = 'powerbox' + (closed ? ' closed' : '');
     var rows = powerRows(v);
-    box.innerHTML = '<h4 title="Mostrar/ocultar">Força das cartas ' + (closed ? '▸' : '▾') + '</h4><ol>' + rows.map(function (x, i) {
-      var many = x.s.length === 4;
-      return '<li class="' + (x.hot ? 'hot' : '') + '"><span class="o">' + (i + 1) + '</span><span class="r">' + x.r + '</span>' +
-        (many ? '<span class="any">qualquer</span>' : x.s.map(function (su) { return Cards.suitIcon(su, 14); }).join('')) +
-        (x.t ? '<small>' + esc(x.t) + '</small>' : '') + '</li>';
-    }).join('') + '</ol>';
+    box.innerHTML = '<span class="ps-lbl">Força <b>▸</b></span>' + rows.map(function (x, i) {
+      var tip = (x.t || ('Todos os ' + x.r)) + (x.s.length < 4 ? ' (' + x.s.map(function (su) { return Deck.SUIT_PT[su]; }).join(', ') + ')' : '');
+      return (i ? '<i class="ps-sep">›</i>' : '') + '<span class="ps-c' + (x.hot ? ' hot' : '') + '" title="' + (i + 1) + 'º — ' + esc(tip) + '">' +
+        '<b>' + x.r + '</b>' + (x.s.length < 4 ? x.s.map(function (su) { return Cards.suitIcon(su, 13); }).join('') : '') + '</span>';
+    }).join('');
   }
 
   // ======================= MESA AMPLIADA =======================

@@ -27,6 +27,7 @@ Arquivos: `manifest.webmanifest`, `sw.js`, `iniciar.bat`, `package.json`, `READM
   - Estratégia **rede primeiro, cache como reserva**: atualizações aparecem logo, e sem rede o jogo abre do cache. O `fetch` usa `{cache: 'no-cache'}` para não pegar uma cópia velha do cache HTTP.
   - Ignora `/api/` e tudo o que não é GET. O WebSocket não passa pelo service worker.
   - O registro só acontece em `http(s)`, porque o service worker não existe em `file://`.
+- **Versão nos endereços:** o `index.html` carrega `css/app.css?v=N` e `js/...?v=N`. Como o `index.html` sempre foi buscado de novo a cada abertura, trocar o `N` obriga o navegador a baixar JS e CSS novos, mesmo que esteja com cópias antigas guardadas (aconteceu: o usuário viu uma versão de horas antes). No modo offline, o service worker procura no cache ignorando o `?v` (`ignoreSearch`). **A cada mudança em JS ou CSS, suba o `?v=` no `index.html` e a versão do cache no `sw.js`.**
 - **Ao adicionar arquivos novos ao jogo**, inclua-os em `FILES` no `sw.js` e troque a versão do cache (`galpao-v5`…).
 
 ## Rede local (Wi-Fi)

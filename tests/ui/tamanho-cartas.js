@@ -19,6 +19,7 @@ module.exports = async ({ open, sleep }) => {
     console.log(name, await vars(p));
     return p;
   }
+  await game(1800, 842, false, 'truco', 4, 'tam-truco4-monitor', 2);
   const a = await game(390, 800, true, 'truco', 4, 'tam-truco4-celular', 7);
   await a.ev(`document.getElementById('zoomBtn').click()`); await sleep(400);
   await a.shot('tam-truco4-ampliada');

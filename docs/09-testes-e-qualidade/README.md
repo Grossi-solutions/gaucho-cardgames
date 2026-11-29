@@ -27,7 +27,7 @@ Variáveis: `BASE` (padrão `http://localhost:8080`) e `CHROME` (caminho do `chr
 |---|---|
 | `truco-celular.js` | Início → sala → partida de truco a 390×800. Joga como humano (toca duas vezes na carta, responde quero), usa o chat e o botão de truco |
 | `online.js` | Dono da mesa no Chrome e um 2º jogador via WebSocket em Node: entrar pelo código, sentar, chat com HTML (que precisa aparecer escapado), jogar, **cair e reconectar** no mesmo assento |
-| `tamanho-cartas.js` | Tamanho das cartas, mão, painel de força e mesa ampliada: truco com 4 no celular em pé e deitado, truco com 6 num notebook 1366×768, Fodinha com 3 (várias cartas) e com 10 (testa). Imprime `--tc`, `--pc`, `--bc`, `--hc` e `--hv` |
+| `tamanho-cartas.js` | Tamanho das cartas, mão, faixa de força e mesa ampliada: truco com 4 num monitor 1800×842 (a resolução da captura do usuário), no celular em pé e deitado, truco com 6 num notebook 1366×768, Fodinha com 3 (várias cartas) e com 10 (testa). Imprime `--tc`, `--pc`, `--bc`, `--hc` e `--hv` |
 | `memoria.js` | Truco com 10 jogadores por cerca de 45 s. Mede heap JS, nós DOM e listeners |
 
 Durante o desenvolvimento também foram rodados roteiros pontuais (Fodinha com 10 jogadores em pé e deitado, abertura via `file://` sem servidor) que não foram versionados.
@@ -54,6 +54,9 @@ Durante o desenvolvimento também foram rodados roteiros pontuais (Fodinha com 1
 | Cartas pequenas demais na mesa (relato do usuário) | `--tc` a 15% da mesa, cartas da testa de 26–34 px, índices de canto pequenos | Mesa a 22%, testa a 80% disso e levada para a frente do jogador, índices 40% maiores, escala ajustável no menu |
 | Cartas ainda pequenas (2º relato do usuário) | 22% da mesa ainda era pouco no celular e no notebook | 30% da mesa, posição que respeita o bloco do assento, assentos acima das cartas, **mesa ampliada** ao tocar |
 | Cartas da mão pequenas (3º relato do usuário) | Cartas lado a lado, limitadas pela largura | Leque sobreposto (`--hv`): de 102 para 148 px no celular em pé |
+| Usuário continuou vendo a versão antiga (captura sem painel de força nem 🔍) | Cópias antigas de JS e CSS no navegador | Versão nos endereços (`?v=N`) dentro do `index.html`, que é sempre buscado de novo |
+| Versos das cartas dos adversários minúsculos (captura do usuário em 1800×842) | `--bc` = 34% e limite de 54 px | 50% de `--tc`, até 84 px (73 px nessa tela) |
+| Painel de força cobria o jogador da direita em tela larga | Painel sobre a mesa | Faixa própria abaixo da barra, alinhada à direita |
 | Mudanças não apareciam para o usuário | O servidor mandava `max-age=3600` em JS e CSS | `no-cache` + `Last-Modified`/`304`, e o service worker busca com `cache: 'no-cache'` |
 | Número da carta jogada coberto por avatar ou versos | Assentos na camada de cima | Cartas jogadas na camada de cima |
 | Cartas jogadas na Fodinha "piscando" ou translúcidas | A chave de animação incluía a contagem de cartas e mudava a cada jogada | A chave passou a ser rodada + assento + carta |

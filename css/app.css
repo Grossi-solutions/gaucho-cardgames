@@ -169,7 +169,7 @@ body:not(.no-server) .offline-only { display: none !important; }
 .chip.d { background: var(--gold); }
 .chip.m { background: #fff; }
 .backs { display: flex; height: calc(var(--bc) * 1.5); }
-.backs .card { --w: var(--bc); margin-left: calc(var(--bc) * -.45); }
+.backs .card { --w: var(--bc); margin-left: calc(var(--bc) * -.6); box-shadow: -2px 2px 5px #000a; }
 .backs .card:first-child { margin-left: 0; }
 .seat .peek { margin-top: 1px; }
 .seat .peek .card { --w: var(--pc); }
@@ -265,28 +265,28 @@ body:not(.no-server) .offline-only { display: none !important; }
   body.in-table #chatClose, body.in-table .chat-toggle, body.in-table .chat-toggle-room { display: none; }
 }
 
-/* ---------- força das cartas ---------- */
-.powerbox {
-  position: absolute; top: 6px; right: 6px; z-index: 6; background: #120a04e6; border: 1px solid #e3b04b66;
-  border-radius: 10px; padding: 4px 7px 5px; font-size: 12px; max-height: calc(100% - 12px); overflow-y: auto;
-  cursor: default; box-shadow: 0 4px 14px #000a;
+/* ---------- força das cartas (faixa no topo, à direita) ---------- */
+.power-strip {
+  flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 1px; flex-wrap: nowrap;
+  overflow-x: auto; scrollbar-width: none; padding: 3px 8px; min-height: 26px;
+  background: linear-gradient(#1a0f06, #1a0f0600); font-size: 12px; white-space: nowrap;
 }
-.powerbox:empty { display: none; }
-.powerbox h4 { margin: 0; font-size: 11.5px; color: var(--gold); cursor: pointer; white-space: nowrap; font-family: inherit; }
-.powerbox ol { list-style: none; margin: 3px 0 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
-.powerbox.closed ol { display: none; }
-.powerbox li { display: flex; align-items: center; gap: 3px; white-space: nowrap; line-height: 16px; }
-.powerbox li .o { color: #8f7f68; width: 15px; text-align: right; font-size: 10px; margin-right: 2px; }
-.powerbox li .r { font-weight: 800; font-family: Georgia, serif; min-width: 17px; text-align: center; font-size: 14px; }
-.powerbox li.hot .r { color: var(--gold); }
-.powerbox li .any { color: #b9a88e; font-size: 10px; }
-.powerbox li small { color: #e6d8bd; font-size: 11px; margin-left: 2px; }
-.powerbox .suit-ico { flex: none; }
-@media (max-width: 700px), (max-height: 500px) {
-  .powerbox { font-size: 11px; padding: 3px 5px 4px; }
-  .powerbox ol { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); column-gap: 8px; }
-  .powerbox li small, .powerbox li .any { display: none; }
-  .powerbox li .o { width: 12px; }
+.power-strip::-webkit-scrollbar { display: none; }
+.power-strip:empty { display: none; }
+.ps-lbl { color: var(--gold); font-weight: 700; font-size: 11.5px; margin-right: 6px; }
+.ps-lbl b { font-weight: 400; }
+.ps-c { display: inline-flex; align-items: center; gap: 1px; background: #ffffff12; border: 1px solid #ffffff1c; border-radius: 6px; padding: 1px 4px; cursor: help; }
+.ps-c b { font-family: Georgia, serif; font-size: 14px; font-weight: 800; color: var(--cream); }
+.ps-c.hot { background: #e3b04b26; border-color: #e3b04b88; }
+.ps-c.hot b { color: var(--gold); }
+.ps-sep { color: #8f7f68; font-style: normal; font-size: 11px; padding: 0 1px; }
+@media (max-width: 520px) {
+  .power-strip { padding: 2px 4px; justify-content: flex-start; }
+  .ps-lbl { display: none; }
+  .ps-c { padding: 1px 2px; }
+  .ps-c b { font-size: 12.5px; }
+  .ps-sep { padding: 0; font-size: 9px; }
+  .power-strip .suit-ico { width: 11px; height: 11px; }
 }
 
 /* ---------- mesa ampliada ---------- */
@@ -323,10 +323,11 @@ body:not(.no-server) .offline-only { display: none !important; }
 
 /* paisagem baixa (celular deitado): mesa à esquerda, mão à direita */
 @media (max-height: 500px) and (orientation: landscape) {
-  #game.active { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 40%); grid-template-rows: auto minmax(0, 1fr); }
+  #game.active { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 40%); grid-template-rows: auto auto minmax(0, 1fr); }
+  #game .power-strip { grid-column: 1 / -1; grid-row: 2; }
   #game .bar { grid-column: 1 / -1; min-height: 40px; }
-  #game .table-wrap { grid-column: 1; grid-row: 2; }
-  #game .me-area { grid-column: 2; grid-row: 2; justify-content: flex-end; background: linear-gradient(90deg, #1a0f0600, #1a0f06 25%); padding-left: 4px; overflow: hidden; }
+  #game .table-wrap { grid-column: 1; grid-row: 3; }
+  #game .me-area { grid-column: 2; grid-row: 3; justify-content: flex-end; background: linear-gradient(90deg, #1a0f0600, #1a0f06 25%); padding-left: 4px; overflow: hidden; }
   .actions .btn { min-height: 36px; padding: 4px 10px; font-size: 13px; }
   .hand { padding-top: 18px; }
   .ticker { right: 4px; }

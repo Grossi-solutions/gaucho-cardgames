@@ -1,5 +1,5 @@
 /* Service worker: guarda os arquivos do jogo para abrir sem internet. */
-var CACHE = 'galpao-v4';
+var CACHE = 'galpao-v6';
 var FILES = [
   './', './index.html', './css/app.css', './manifest.webmanifest',
   './js/shared/deck.js', './js/shared/truco.js', './js/shared/fodinha.js', './js/shared/bots.js', './js/shared/table.js',
@@ -28,6 +28,6 @@ self.addEventListener('fetch', function (e) {
     }
     return res;
   }).catch(function () {
-    return caches.match(req).then(function (r) { return r || caches.match('./index.html'); });
+    return caches.match(req, { ignoreSearch: true }).then(function (r) { return r || caches.match('./index.html'); });
   }));
 });

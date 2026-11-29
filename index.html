@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/app.css?v=6">
 </head>
 <body>
 
@@ -94,13 +94,13 @@
     <button class="icon-btn" id="zoomBtn" aria-label="Ampliar mesa" title="Ampliar mesa">&#128269;</button>
     <button class="icon-btn chat-toggle" id="chatBtn" aria-label="Chat">&#128172;<span class="badge" id="chatBadge"></span></button>
   </header>
+  <div class="power-strip" id="powerBox" aria-label="Força das cartas, da maior para a menor"></div>
   <div class="table-wrap" id="tableWrap">
     <div class="felt"><div class="felt-inner"></div></div>
     <div class="seats" id="seats"></div>
     <div class="center" id="center"></div>
     <div class="bubbles" id="bubbles"></div>
     <div class="ticker" id="ticker"></div>
-    <div class="powerbox" id="powerBox" aria-label="Força das cartas"></div>
   </div>
   <div class="me-area">
     <div class="status-line" id="statusLine"></div>
@@ -129,14 +129,14 @@
 </div>
 <div id="toast" class="toast"></div>
 
-<script src="js/shared/deck.js"></script>
-<script src="js/shared/truco.js"></script>
-<script src="js/shared/fodinha.js"></script>
-<script src="js/shared/bots.js"></script>
-<script src="js/shared/table.js"></script>
-<script src="js/client/cards.js"></script>
-<script src="js/client/net.js"></script>
-<script src="js/client/rules.js"></script>
-<script src="js/client/app.js"></script>
+<script src="js/shared/deck.js?v=6"></script>
+<script src="js/shared/truco.js?v=6"></script>
+<script src="js/shared/fodinha.js?v=6"></script>
+<script src="js/shared/bots.js?v=6"></script>
+<script src="js/shared/table.js?v=6"></script>
+<script src="js/client/cards.js?v=6"></script>
+<script src="js/client/net.js?v=6"></script>
+<script src="js/client/rules.js?v=6"></script>
+<script src="js/client/app.js?v=6"></script>
 </body>
 </html>
