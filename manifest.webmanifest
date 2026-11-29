@@ -1,0 +1,17 @@
+{
+  "name": "Galpão das Cartas — Truco Gaúcho e Fodinha",
+  "short_name": "Galpão",
+  "description": "Truco Gaúcho e Fodinha com baralho espanhol, até 10 jogadores, com chat.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#20140b",
+  "theme_color": "#2a1a0e",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

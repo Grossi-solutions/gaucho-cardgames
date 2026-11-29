@@ -1,0 +1,14 @@
+{
+  "name": "galpao-das-cartas",
+  "version": "1.0.0",
+  "description": "Central de jogos gaúchos: Truco Gaúcho e Fodinha com baralho espanhol, até 10 jogadores, com chat.",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "UNLICENSED"
+}

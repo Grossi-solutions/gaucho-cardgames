@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <title>Galpão das Cartas</title>
+  <defs>
+    <radialGradient id="g" cx="50%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#2f8a56"/><stop offset="1" stop-color="#123d26"/>
+    </radialGradient>
+    <linearGradient id="cuia" x1="0" x2="1">
+      <stop offset="0" stop-color="#4f6b19"/><stop offset=".5" stop-color="#7da22d"/><stop offset="1" stop-color="#3d5512"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="57" fill="url(#g)" stroke="#6b4422" stroke-width="6"/>
+  <circle cx="60" cy="60" r="50" fill="none" stroke="#e3b04b" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <!-- cartas em leque -->
+  <g transform="translate(60 64)">
+    <g transform="rotate(-24)"><rect x="-15" y="-46" width="30" height="45" rx="3" fill="#fbf6e9" stroke="#a99b7c"/><circle cx="0" cy="-24" r="8" fill="#f2c230" stroke="#8a5a00" stroke-width="1.5"/></g>
+    <g transform="rotate(0)"><rect x="-15" y="-50" width="30" height="45" rx="3" fill="#fbf6e9" stroke="#a99b7c"/><path d="M0 -44l2.4 4-.4 13h-4l-.4-13z" fill="#a9c6ee" stroke="#1d3f73"/><path d="M-7 -27h14l-3 2h-8z" fill="#f2c230" stroke="#8a5a00" stroke-width=".8"/><rect x="-1.5" y="-25" width="3" height="5" fill="#2b5fae"/></g>
+    <g transform="rotate(24)"><rect x="-15" y="-46" width="30" height="45" rx="3" fill="#fbf6e9" stroke="#a99b7c"/><path d="M-8 -36h16c0 7-3.5 10-8 10.5-4.5-.5-8-3.5-8-10.5z" fill="#d23a2f" stroke="#6e1410"/><path d="M-6 -20c0-3 3-4 6-4s6 1 6 4z" fill="#d23a2f" stroke="#6e1410"/></g>
+  </g>
+  <!-- cuia de chimarrão -->
+  <path d="M42 74c0 18 8 28 18 28s18-10 18-28z" fill="url(#cuia)" stroke="#2c3d0c" stroke-width="2"/>
+  <path d="M41 74h38" stroke="#e3b04b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M66 75l11-30" stroke="#d9d9d9" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="77.5" cy="44" r="2.6" fill="#e3b04b"/>
+  <path d="M49 79c.6 8 3 14 7 17" stroke="#b5d66a" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>
